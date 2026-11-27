@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of an Information Technology student.">
+  <title>IT Student | Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#071a36;--blue:#1769e0;--sky:#eaf3ff;--ink:#12213a;--muted:#63718a;--white:#fff;--line:#e5ebf4;--shadow:0 18px 50px rgba(7,26,54,.09)}
+    *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+    body{font-family:"DM Sans",sans-serif;color:var(--ink);background:#f8fbff;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    .container{width:min(1120px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font:700 1.25rem "Space Grotesk";color:var(--navy);letter-spacing:-.5px}.brand span{color:var(--blue)}
+    .navlinks{display:flex;gap:25px;align-items:center}.navlinks a{font-size:.9rem;color:#4c5b73;font-weight:600;transition:.2s}.navlinks a:hover{color:var(--blue)}
+    .menu{display:none;border:0;background:var(--sky);color:var(--navy);padding:9px 12px;border-radius:10px;font-size:1.2rem}
+    section{padding:94px 0;scroll-margin-top:76px}
+    .eyebrow{color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.76rem}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15;color:var(--navy)}
+    h2{font-size:clamp(2rem,4vw,2.8rem);margin:10px 0 14px;letter-spacing:-1.3px}
+    .section-intro{max-width:650px;color:var(--muted);margin-bottom:38px}
+    .hero{padding:86px 0 95px;background:radial-gradient(circle at 85% 20%,#dbeaff 0,transparent 30%),linear-gradient(135deg,#fff 0%,#f1f7ff 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+    .hero h1{font-size:clamp(2.8rem,6vw,4.7rem);letter-spacing:-2.8px;margin:13px 0 18px}.hero h1 span{color:var(--blue)}
+    .hero p{max-width:590px;color:var(--muted);font-size:1.08rem}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:12px;font-weight:700;border:1px solid transparent;transition:.22s;cursor:pointer}
+    .btn-primary{background:var(--blue);color:white;box-shadow:0 9px 22px rgba(23,105,224,.2)}.btn-primary:hover{background:#0d55bf;transform:translateY(-2px)}
+    .btn-outline{border-color:#cbd8eb;color:var(--navy);background:white}.btn-outline:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+    .portrait-wrap{position:relative;justify-self:center;width:min(340px,85%);aspect-ratio:1;border-radius:35% 35% 28% 28%;background:linear-gradient(145deg,#d9eaff,#9fc5ff);padding:13px;box-shadow:var(--shadow);transform:rotate(2deg)}
+    .portrait{width:100%;height:100%;border-radius:inherit;object-fit:cover;background:#dceaff;display:flex;align-items:center;justify-content:center;text-align:center;color:#47658d;font-weight:700;padding:20px;transform:rotate(-2deg)}
+    .portrait img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+    .edit-note{font-size:.78rem;color:#7890ad;margin-top:12px;text-align:center}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .panel,.skill-card,.project-card,.family-card,.contact-card{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 8px 30px rgba(7,26,54,.035)}
+    .panel h3{font-size:1.12rem;margin-bottom:12px}.panel p{color:var(--muted)}
+    .info-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+    .info-item small{display:block;color:#8290a5;font-size:.76rem}.info-item strong{font-size:.92rem;color:var(--navy)}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .skill-card{padding:22px}.skill-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.skill-top h3{font-size:1rem}.skill-icon{width:38px;height:38px;border-radius:11px;background:var(--sky);display:grid;place-items:center;color:var(--blue);font-weight:800}
+    .bar{height:8px;background:#edf2f8;border-radius:20px;overflow:hidden}.bar span{height:100%;display:block;background:linear-gradient(90deg,#1769e0,#62a2ff);border-radius:20px}
+    .skill-level{font-size:.75rem;color:#8190a5;margin-top:8px}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project-card{padding:0;overflow:hidden;transition:.25s}.project-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .project-art{height:155px;background:linear-gradient(135deg,#0b2a55,#287de8);display:grid;place-items:center;color:white;font:700 2.1rem "Space Grotesk"}
+    .project-body{padding:21px}.project-body h3{font-size:1.08rem;margin-bottom:8px}.project-body p{color:var(--muted);font-size:.9rem}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.tag{font-size:.72rem;background:var(--sky);color:#1758b5;padding:5px 9px;border-radius:20px;font-weight:700}
+    .family-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.family-photo{height:180px;background:#eaf3ff;border-radius:13px;display:grid;place-items:center;color:#6b88ad;font-weight:700;margin-bottom:15px;overflow:hidden}.family-photo img{width:100%;height:100%;object-fit:cover}
+    .family-card h3{font-size:1.05rem;margin-bottom:5px}.family-card p{color:var(--muted);font-size:.9rem}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px}.contact-info{background:var(--navy);color:white;border-radius:20px;padding:30px}.contact-info h3{color:white;font-size:1.5rem;margin-bottom:12px}.contact-info p{color:#c0cee1}.contact-line{margin-top:22px;color:#e4edfa}.contact-line strong{display:block;color:#8fbaff;font-size:.78rem;text-transform:uppercase;letter-spacing:1px}
+    form{display:grid;gap:13px}.field label{display:block;font-size:.83rem;font-weight:700;margin-bottom:6px}.field input,.field textarea{width:100%;border:1px solid #dce5f0;border-radius:10px;padding:12px 13px;outline:none;background:#fbfdff}.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e01a}.field textarea{min-height:120px;resize:vertical}
+    footer{background:#06152d;color:#aebbd0;padding:25px 0;text-align:center;font-size:.85rem}footer strong{color:white}
+    .section-blue{background:#f0f6ff}
+    @media(max-width:850px){.hero-grid{gap:30px}.skills-grid,.projects-grid{grid-template-columns:repeat(2,1fr)}.family-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){nav{height:68px}.menu{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:white;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:15px}.navlinks.open{display:flex}.hero{padding:65px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-grid{gap:45px}.portrait-wrap{width:245px;grid-row:1}.hero-copy{grid-row:2}section{padding:70px 0}.skills-grid,.projects-grid,.family-grid{grid-template-columns:1fr}.info-list{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home">MY<span>PORTFOLIO.</span></a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#home">Home</a><a href="#about">Personal Information</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#family">Family</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Aspiring IT Professional</div>
+        <h1>Hello, I'm an <span>IT Student.</span></h1>
+        <p>I'm <strong>[Your Name]</strong>, a Bachelor of Science in Information Technology student who enjoys exploring technology, learning programming, and creating useful digital experiences. I'm always ready to learn, improve, and take on new challenges.</p>
+        <div class="actions"><a class="btn btn-primary" href="#projects">Explore My Portfolio ↗</a><a class="btn btn-outline" href="#contact">Contact Me</a></div>
+      </div>
+      <div>
+        <div class="portrait-wrap"><div class="portrait" id="profilePreview">Add your professional photo<br><small>Use the upload button below</small></div></div>
+        <p class="edit-note"><label for="profileUpload" style="cursor:pointer;color:#1769e0;font-weight:700">＋ Upload profile picture</label><input id="profileUpload" type="file" accept="image/*" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="eyebrow">Get to know me</div><h2>Personal Information</h2>
+      <p class="section-intro">A little background about who I am, what I study, and what motivates me to keep growing.</p>
+      <div class="about-grid">
+        <article class="panel"><h3>My Introduction</h3><p>I am an enthusiastic IT student interested in how technology can solve everyday problems. I enjoy learning new tools, practicing my coding skills, and working on projects that help me grow both personally and professionally. My goal is to become a skilled IT professional and contribute to meaningful technology solutions.</p></article>
+        <article class="panel"><h3>Personal Information</h3><div class="info-list">
+          <div class="info-item"><small>Full Name</small><strong>[Your Name]</strong></div><div class="info-item"><small>Course</small><strong>BS Information Technology</strong></div>
+          <div class="info-item"><small>School</small><strong>[Your University]</strong></div><div class="info-item"><small>Year Level</small><strong>[Your Year Level]</strong></div>
+          <div class="info-item"><small>Interests</small><strong>Technology & Coding</strong></div><div class="info-item"><small>Career Goal</small><strong>IT Professional</strong></div>
+        </div></article>
+        <article class="panel"><h3>Interests & Hobbies</h3><p>Exploring technology • Learning programming • Web design • Playing games • Listening to music • Spending time with family and friends</p></article>
+        <article class="panel"><h3>My Personal Goal</h3><p>To continuously improve my technical and communication skills, gain practical experience, and build a career where I can use technology to make a positive difference.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-blue" id="skills">
+    <div class="container">
+      <div class="eyebrow">What I'm learning</div><h2>Skills & Expertise</h2>
+      <p class="section-intro">A growing set of technical skills that I continue to develop through lessons, practice, and personal projects. The progress bars are editable examples.</p>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-top"><h3>HTML & CSS</h3><span class="skill-icon">5</span></div><div class="bar"><span style="width:75%"></span></div><div class="skill-level">Learning progress · 75%</div></div>
+        <div class="skill-card"><div class="skill-top"><h3>Python Programming</h3><span class="skill-icon">Py</span></div><div class="bar"><span style="width:60%"></span></div><div class="skill-level">Learning progress · 60%</div></div>
+        <div class="skill-card"><div class="skill-top"><h3>JavaScript</h3><span class="skill-icon">JS</span></div><div class="bar"><span style="width:45%"></span></div><div class="skill-level">Learning progress · 45%</div></div>
+        <div class="skill-card"><div class="skill-top"><h3>Web Development</h3><span class="skill-icon">⌘</span></div><div class="bar"><span style="width:65%"></span></div><div class="skill-level">Learning progress · 65%</div></div>
+        <div class="skill-card"><div class="skill-top"><h3>Computer Troubleshooting</h3><span class="skill-icon">⚙</span></div><div class="bar"><span style="width:55%"></span></div><div class="skill-level">Learning progress · 55%</div></div>
+        <div class="skill-card"><div class="skill-top"><h3>Database Management</h3><span class="skill-icon">▤</span></div><div class="bar"><span style="width:40%"></span></div><div class="skill-level">Learning progress · 40%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="eyebrow">My work</div><h2>Achievements & Projects</h2>
+      <p class="section-intro">A place to feature school activities, certificates, programming exercises, and projects. Replace these sample cards with your real work.</p>
+      <div class="projects-grid">
+        <article class="project-card"><div class="project-art">01</div><div class="project-body"><h3>Personal Portfolio Website</h3><p>A responsive website introducing me, my skills, and my goals as an IT student.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div></article>
+        <article class="project-card"><div class="project-art">02</div><div class="project-body"><h3>Python Programming Activity</h3><p>A collection of beginner programming exercises focused on logic, input, output, and problem-solving.</p><div class="tags"><span class="tag">Python</span><span class="tag">Programming</span></div></div></article>
+        <article class="project-card"><div class="project-art">03</div><div class="project-body"><h3>Academic Achievements</h3><p>Add your certificates, awards, seminars, school activities, and other accomplishments here.</p><div class="tags"><span class="tag">Certificates</span><span class="tag">Education</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-blue" id="family">
+    <div class="container">
+      <div class="eyebrow">My inspiration</div><h2>My Family</h2>
+      <p class="section-intro">My family is an important source of love, encouragement, and motivation. Add your family photos and personal descriptions below.</p>
+      <div class="family-grid">
+        <article class="family-card"><div class="family-photo" id="family1">Family photo 1</div><h3>[Family Member / Group]</h3><p>[Write a short description or message about your family.]</p><label class="edit-note" for="familyUpload1" style="cursor:pointer;color:#1769e0">＋ Add photo</label><input id="familyUpload1" type="file" accept="image/*" hidden></article>
+        <article class="family-card"><div class="family-photo" id="family2">Family photo 2</div><h3>[Family Member / Group]</h3><p>[Write a short description or message about your family.]</p><label class="edit-note" for="familyUpload2" style="cursor:pointer;color:#1769e0">＋ Add photo</label><input id="familyUpload2" type="file" accept="image/*" hidden></article>
+        <article class="family-card"><div class="family-photo" id="family3">Family photo 3</div><h3>[Family Member / Group]</h3><p>[Write a short description or message about your family.]</p><label class="edit-note" for="familyUpload3" style="cursor:pointer;color:#1769e0">＋ Add photo</label><input id="familyUpload3" type="file" accept="image/*" hidden></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="eyebrow">Let's connect</div><h2>Contact Me</h2><p class="section-intro">Have a question, an opportunity, or a project idea? Feel free to reach out.</p>
+      <div class="contact-grid">
+        <div class="contact-info"><h3>Get in touch.</h3><p>I'm open to learning opportunities, collaboration, and connecting with people in the technology field.</p><div class="contact-line"><strong>Email</strong>[your.email@example.com]</div><div class="contact-line"><strong>Facebook</strong>[Your Facebook profile link]</div><div class="contact-line"><strong>GitHub</strong>[Your GitHub profile link]</div></div>
+        <div class="contact-card"><form id="contactForm">
+          <div class="field"><label for="name">Your Name</label><input id="name" name="name" placeholder="Enter your name" required></div>
+          <div class="field"><label for="email">Your Email</label><input id="email" name="email" type="email" placeholder="Enter your email" required></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Write your message..." required></textarea></div>
+          <button class="btn btn-primary" type="submit">Send Message ↗</button>
+          <p id="formNote" class="edit-note">To receive messages, replace the sample email address in the website code with your own.</p>
+        </form></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container">© <span id="year"></span> <strong>[Your Name]</strong> · IT Student Portfolio · Built with curiosity and code.</div></footer>
+<script>
+  const menuBtn=document.getElementById('menuBtn'), navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+  document.getElementById('year').textContent=new Date().getFullYear();
+  function previewUpload(inputId,targetId,round=false){
+    document.getElementById(inputId).addEventListener('change',e=>{
+      const file=e.target.files[0]; if(!file)return;
+      const reader=new FileReader(); reader.onload=ev=>{
+        const target=document.getElementById(targetId); target.innerHTML='';
+        const img=document.createElement('img'); img.src=ev.target.result; img.alt='Uploaded photo'; target.appendChild(img);
+      }; reader.readAsDataURL(file);
+    });
+  }
+  previewUpload('profileUpload','profilePreview');
+  previewUpload('familyUpload1','family1'); previewUpload('familyUpload2','family2'); previewUpload('familyUpload3','family3');
+  document.getElementById('contactForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('name').value.trim(), email=document.getElementById('email').value.trim(), message=document.getElementById('message').value.trim();
+    const recipient='your.email@example.com';
+    if(recipient==='your.email@example.com'){
+      document.getElementById('formNote').textContent='Please replace your.email@example.com in the code with your real email address before using this form.';
+      return;
+    }
+    window.location.href=`mailto:${recipient}?subject=${encodeURIComponent('Portfolio message from '+name)}&body=${encodeURIComponent(message+'\n\nFrom: '+name+' ('+email+')')}`;
+  });
+</script>
+</body>
+</html>
